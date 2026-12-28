@@ -17,6 +17,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Knyga::factory(10)->create();
+        
+        $this->call([
+             GrupeSeeder::class,
+             StudentSeeder::class,
+        ]);
 
         User::factory()->create([
             'name' => 'Test User',
